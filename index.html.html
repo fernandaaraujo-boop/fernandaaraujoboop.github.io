@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Benefícios — Mercado Bitcoin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Pipo brand */
+  --pipo-black:   #000000;
+  --pipo-coral:   #DE785C;
+  --pipo-blue:    #1527A9;
+  --pipo-blue-mid:#3370D1;
+  --pipo-cream:   #FAF8EE;
+  --pipo-cream-d: #F6ECDB;
+  --pipo-sand:    #CEBCA6;
+  --pipo-peach:   #E7B194;
+  /* MB brand */
+  --mb-dark:      #0A1628;
+  --mb-blue:      #1A3A5C;
+  --mb-orange:    #F7931A;
+  --mb-orange-lt: #FEF3E2;
+  --mb-hex:       #1E3A5F;
+  /* Neutrals */
+  --white:        #FFFFFF;
+  --grey-100:     #F4F3F1;
+  --grey-200:     #E8E5E0;
+  --grey-400:     #A9A19D;
+  --grey-700:     #5E5957;
+  --text:         #0A0A0A;
+  --muted:        #5C5550;
+  --border:       #E2DDD8;
+  --radius:       12px;
+  --radius-sm:    8px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Manrope', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-pipo-logo { height: 22px; width: auto; }
+.nav-divider {
+  width: 1px; height: 20px;
+  background: var(--border);
+}
+.nav-mb {
+  font-size: 13px; font-weight: 700;
+  color: var(--mb-dark);
+  letter-spacing: -0.01em;
+}
+.nav-mb span { color: var(--mb-orange); }
+.nav-links { display: flex; gap: 4px; }
+.nav-links a {
+  font-size: 12px; font-weight: 500;
+  color: var(--muted); text-decoration: none;
+  padding: 6px 12px; border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover { color: var(--text); background: var(--grey-100); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--mb-dark);
+  padding: 5rem 2rem 4.5rem;
+  position: relative; overflow: hidden;
+  text-align: center;
+}
+/* hexagon bg pattern */
+.hero-hex-bg {
+  position: absolute; inset: 0;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='70'%3E%3Cpolygon points='30,2 58,17 58,53 30,68 2,53 2,17' fill='none' stroke='%23F7931A' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: 60px 70px;
+  pointer-events: none;
+}
+.hero-partnership {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 999px;
+  padding: 6px 16px 6px 8px;
+  margin-bottom: 2rem;
+}
+.hero-partnership-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--mb-orange);
+  flex-shrink: 0;
+}
+.hero-partnership span {
+  font-size: 12px; font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.hero h1 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 1.2rem;
+  letter-spacing: -0.03em;
+}
+.hero h1 strong {
+  font-weight: 800;
+  color: var(--mb-orange);
+  display: block;
+}
+.hero-sub {
+  font-size: 16px; font-weight: 400;
+  color: rgba(255,255,255,0.55);
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.65;
+}
+.hero-chips {
+  display: flex; justify-content: center;
+  gap: 10px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.hero-chip {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 13px; font-weight: 500;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.hero-chip:hover {
+  background: rgba(247,147,26,0.15);
+  border-color: rgba(247,147,26,0.4);
+  color: var(--white);
+}
+
+/* ── SECTIONS ── */
+.container { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
+section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
+section:last-of-type { border-bottom: none; }
+
+.section-eyebrow {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--pipo-coral);
+  margin-bottom: 0.5rem;
+}
+.section-title {
+  font-size: 1.8rem; font-weight: 300;
+  color: var(--text);
+  letter-spacing: -0.025em;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+.section-title strong { font-weight: 800; }
+.section-intro {
+  color: var(--muted); font-size: 15px;
+  margin-bottom: 2rem; max-width: 580px;
+}
+
+/* ── BENEFIT CARDS ── */
+.benefit-grid { display: grid; gap: 14px; }
+
+.benefit-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--white);
+  transition: border-color 0.15s;
+}
+.benefit-card:hover { border-color: var(--grey-400); }
+
+.benefit-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 1.25rem 1.5rem;
+  cursor: pointer; user-select: none;
+}
+.benefit-icon {
+  width: 46px; height: 46px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.icon-saude  { background: #EAF2FB; }
+.icon-odonto { background: #EAFAF4; }
+.icon-vida   { background: var(--mb-orange-lt); }
+
+.benefit-name { font-size: 15px; font-weight: 700; color: var(--text); }
+.benefit-sub  { font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.chevron { color: var(--grey-400); font-size: 20px; transition: transform 0.25s; margin-left: auto; }
+.benefit-card.open .chevron { transform: rotate(180deg); }
+
+.benefit-body {
+  display: none;
+  padding: 0 1.5rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.benefit-card.open .benefit-body { display: block; }
+
+.benefit-desc { font-size: 14px; color: var(--muted); margin-top: 1rem; line-height: 1.65; }
+
+.info-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-top: 1rem;
+}
+@media (max-width: 480px) { .info-grid { grid-template-columns: 1fr; } }
+
+.info-item {
+  background: var(--grey-100);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+}
+.info-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey-400); margin-bottom: 4px; }
+.info-value { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.4; }
+
+.tip-box {
+  margin-top: 1rem;
+  background: var(--mb-orange-lt);
+  border-left: 3px solid var(--mb-orange);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 0.85rem 1rem;
+  font-size: 13px; color: #7A4E00; line-height: 1.55;
+}
+.tip-box strong { font-weight: 700; }
+
+/* ── CHECKLIST ── */
+.checklist { list-style: none; display: grid; gap: 10px; margin-top: 1rem; }
+.checklist li {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+  font-size: 14px;
+  transition: border-color 0.15s;
+}
+.checklist li:hover { border-color: var(--pipo-coral); }
+.check-num {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--pipo-coral); color: var(--white);
+  font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.check-text { color: var(--text); line-height: 1.55; }
+.check-text strong { font-weight: 700; }
+
+/* ── CONTACTS ── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px; margin-top: 1rem;
+}
+.contact-card {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.2rem; background: var(--white);
+}
+.contact-role { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pipo-coral); margin-bottom: 8px; }
+.contact-name { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.contact-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-top: 5px; }
+.contact-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--mb-orange); flex-shrink: 0; }
+.contact-dot--pipo { background: var(--pipo-coral); }
+.contact-card--pipo {
+  border-color: var(--pipo-sand);
+  background: var(--pipo-cream);
+}
+.contact-card--pipo .contact-role { color: var(--pipo-blue); }
+.contact-card--pipo .contact-name { color: var(--pipo-blue); }
+
+.footer-update {
+  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+  border-bottom: 1px dashed rgba(255,255,255,0.3);
+  cursor: text;
+  padding: 0 2px;
+}
+.footer-update:focus {
+  outline: 2px solid var(--mb-orange);
+  border-radius: 3px;
+  border-bottom-color: transparent;
+  background: rgba(247,147,26,0.1);
+}
+
+/* ── FAQ ── */
+.faq-item {
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  overflow: hidden; margin-bottom: 8px;
+}
+.faq-btn {
+  width: 100%; text-align: left;
+  padding: 1rem 1.25rem;
+  background: var(--white); border: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; font-weight: 600; color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  transition: background 0.12s;
+}
+.faq-btn:hover { background: var(--grey-100); }
+.faq-chev { color: var(--grey-400); font-size: 18px; transition: transform 0.2s; flex-shrink: 0; margin-left: 12px; }
+.faq-body {
+  display: none;
+  padding: 0 1.25rem 1rem;
+  font-size: 13px; color: var(--muted); line-height: 1.65;
+  border-top: 1px solid var(--border); padding-top: 0.85rem;
+}
+
+/* ── CALL-OUT ── */
+.callout {
+  background: var(--pipo-cream);
+  border: 1px solid var(--pipo-sand);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex; gap: 16px; align-items: flex-start;
+  margin-top: 2rem;
+}
+.callout-icon { font-size: 26px; flex-shrink: 0; }
+.callout-title { font-size: 15px; font-weight: 700; color: var(--pipo-black); margin-bottom: 4px; }
+.callout-text  { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--mb-dark);
+  padding: 2.5rem 2rem;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  text-align: center;
+}
+.footer-logos {
+  display: flex; align-items: center; gap: 16px;
+}
+.footer-mb-name {
+  font-size: 14px; font-weight: 800; color: var(--white);
+  letter-spacing: -0.01em;
+}
+.footer-mb-name span { color: var(--mb-orange); }
+.footer-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.2); }
+.footer-text { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.7; }
+.footer-text strong { color: rgba(255,255,255,0.65); }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.5s; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .hero { padding: 3.5rem 1.5rem 3rem; }
+}
+
+/* ── PIPO CUIDA ── */
+.pipo-cuida-hero {
+  background: var(--pipo-cream);
+  border: 1px solid var(--pipo-sand);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+@media (max-width: 540px) { .pipo-cuida-hero { grid-template-columns: 1fr; } }
+.pipo-cuida-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--pipo-blue); color: var(--white);
+  border-radius: 999px; padding: 5px 14px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; margin-bottom: 0.75rem;
+}
+.pipo-cuida-badge svg { width: 14px; height: 14px; flex-shrink: 0; }
+.pipo-cuida-hero h3 {
+  font-size: 1.5rem; font-weight: 300; letter-spacing: -0.02em;
+  color: var(--pipo-blue); margin-bottom: 0.5rem; line-height: 1.2;
+}
+.pipo-cuida-hero h3 strong { font-weight: 800; }
+.pipo-cuida-hero p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+.pipo-cuida-stat {
+  text-align: center; background: var(--white);
+  border: 1px solid var(--pipo-sand); border-radius: var(--radius);
+  padding: 1.25rem 1.5rem; min-width: 130px;
+}
+.pipo-cuida-stat-num {
+  font-size: 2rem; font-weight: 800; color: var(--pipo-coral);
+  letter-spacing: -0.03em; line-height: 1;
+}
+.pipo-cuida-stat-label {
+  font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.4;
+}
+
+.cuida-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 500px) { .cuida-grid { grid-template-columns: 1fr; } }
+
+.cuida-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  display: flex; gap: 12px; align-items: flex-start;
+  transition: border-color 0.15s;
+}
+.cuida-card:hover { border-color: var(--pipo-coral); }
+.cuida-card-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--pipo-cream); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.cuida-card-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.cuida-card-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.cuida-limits {
+  background: var(--grey-100); border-radius: var(--radius);
+  padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;
+}
+.cuida-limits-title {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem;
+}
+.cuida-limits-list { list-style: none; display: grid; gap: 7px; }
+.cuida-limits-list li {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 13px; color: var(--muted); line-height: 1.5;
+}
+.cuida-limits-list li::before {
+  content: '→'; color: var(--grey-400); flex-shrink: 0; font-weight: 600;
+}
+
+.cuida-cta {
+  background: var(--pipo-blue);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1.5rem; flex-wrap: wrap;
+}
+.cuida-cta-text h4 { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.cuida-cta-text p  { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+.cuida-cta-btn {
+  background: var(--pipo-coral); color: var(--white);
+  border: none; border-radius: 999px;
+  padding: 10px 22px; font-size: 13px; font-weight: 700;
+  cursor: pointer; font-family: 'Manrope', sans-serif;
+  text-decoration: none; white-space: nowrap;
+  transition: opacity 0.15s;
+}
+.cuida-cta-btn:hover { opacity: 0.88; }
+
+
+/* Palette: one color per tab slot, cycling */
+:root {
+  --pt0-bg: #1527A9; --pt0-bg-lt: #EBEDf8; --pt0-txt: #ffffff;
+  --pt1-bg: #DE785C; --pt1-bg-lt: #FAEEE9; --pt1-txt: #ffffff;
+  --pt2-bg: #1A7A5C; --pt2-bg-lt: #E6F4F0; --pt2-txt: #ffffff;
+  --pt3-bg: #7A3FA0; --pt3-bg-lt: #F3EAF9; --pt3-txt: #ffffff;
+  --pt4-bg: #B07A10; --pt4-bg-lt: #FDF4E3; --pt4-txt: #ffffff;
+}
+.plans-wrapper { margin-top: 1.4rem; }
+.plans-tabbar { display: flex; align-items: flex-end; gap: 4px; flex-wrap: wrap; padding-bottom: 0; position: relative; }
+.plan-tab {
+  position: relative; display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 20px 9px 16px; border-radius: 10px 10px 0 0;
+  font-size: 13px; font-weight: 700; cursor: pointer; border: none;
+  font-family: 'Manrope', sans-serif; white-space: nowrap;
+  transition: filter 0.15s, transform 0.15s;
+  background: var(--pt-lt, #E8E5E0); color: var(--pt-dk, #5C5550);
+  transform: translateY(3px); z-index: 1;
+  border-bottom: 3px solid var(--pt-lt, #E8E5E0);
+}
+.plan-tab.active {
+  background: var(--pt-bg, var(--mb-dark)); color: var(--pt-txt, #fff);
+  border-bottom-color: var(--pt-bg, var(--mb-dark));
+  transform: translateY(0); z-index: 3; filter: none;
+}
+.plan-tab:not(.active):hover { filter: brightness(0.95); transform: translateY(1px); }
+.plan-tab[data-slot="0"] { --pt-bg:var(--pt0-bg); --pt-lt:var(--pt0-bg-lt); --pt-txt:var(--pt0-txt); --pt-dk:#1527A9; }
+.plan-tab[data-slot="1"] { --pt-bg:var(--pt1-bg); --pt-lt:var(--pt1-bg-lt); --pt-txt:var(--pt1-txt); --pt-dk:#944d38; }
+.plan-tab[data-slot="2"] { --pt-bg:var(--pt2-bg); --pt-lt:var(--pt2-bg-lt); --pt-txt:var(--pt2-txt); --pt-dk:#1A7A5C; }
+.plan-tab[data-slot="3"] { --pt-bg:var(--pt3-bg); --pt-lt:var(--pt3-bg-lt); --pt-txt:var(--pt3-txt); --pt-dk:#7A3FA0; }
+.plan-tab[data-slot="4"] { --pt-bg:var(--pt4-bg); --pt-lt:var(--pt4-bg-lt); --pt-txt:var(--pt4-txt); --pt-dk:#B07A10; }
+.plan-tab.active::before {
+  content: ''; position: absolute; top: 0; left: 10px; right: 10px;
+  height: 3px; background: rgba(255,255,255,0.45); border-radius: 2px;
+}
+.plan-tab .tab-name { outline: none; pointer-events: none; }
+.plan-tab .tab-name[contenteditable="true"] { pointer-events: auto; cursor: text; }
+.plan-tab .tab-name[contenteditable="true"]:focus { text-decoration: underline; text-decoration-color: rgba(255,255,255,0.6); }
+.plan-tab .remove-tab {
+  font-size: 14px; line-height: 1; opacity: 0.55; cursor: pointer; pointer-events: auto;
+  background: none; border: none; color: inherit; padding: 0;
+  font-family: 'Manrope', sans-serif; transition: opacity 0.15s;
+}
+.plan-tab .remove-tab:hover { opacity: 1; }
+.add-plan-tab {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  font-size: 18px; font-weight: 400; line-height: 1; color: var(--pipo-coral);
+  cursor: pointer; background: transparent; border: 1.5px dashed var(--pipo-coral);
+  font-family: 'Manrope', sans-serif; transition: background 0.15s, color 0.15s;
+  align-self: center; margin-left: 4px; margin-bottom: 3px;
+}
+.add-plan-tab:hover { background: rgba(222,120,92,0.1); }
+.plans-panels {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 0 10px 10px 10px; position: relative; z-index: 2;
+  border-top: 3px solid var(--panel-accent, var(--mb-dark));
+  transition: border-top-color 0.2s;
+}
+.plan-panel { display: none; padding: 1.4rem 1.5rem; }
+.plan-panel.active { display: block; animation: fadeUp 0.2s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.plan-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 580px) { .plan-fields { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 400px) { .plan-fields { grid-template-columns: 1fr; } }
+.plan-field {
+  display: flex; flex-direction: column; gap: 4px;
+  background: var(--grey-100); border-radius: var(--radius-sm); padding: 0.85rem 1rem;
+  border-left: 3px solid var(--panel-accent, var(--mb-dark)); transition: background 0.15s;
+}
+.plan-field:hover { background: var(--grey-200); }
+.plan-field-value[contenteditable="true"] {
+  cursor: text;
+  border-radius: 3px;
+  transition: background 0.15s, outline 0.15s;
+}
+.plan-field-value[contenteditable="true"]:hover {
+  background: rgba(247,147,26,0.06);
+  outline: 1px dashed rgba(247,147,26,0.4);
+}
+.plan-field-value[contenteditable="true"]:focus {
+  background: rgba(247,147,26,0.07);
+  outline: 2px solid #F7931A;
+}
+.plans-tabbar .tab-name[contenteditable="true"] { cursor: text; }
+.plans-tabbar .tab-name[contenteditable="true"]:focus {
+  text-decoration: underline;
+  text-decoration-color: rgba(255,255,255,0.7);
+}
+.plan-field-icon { font-size: 15px; line-height: 1; }
+.plan-field-label { font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--grey-400); }
+.plan-field-value { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.45; }
+.shared-info-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey-400); margin-top: 1.5rem; margin-bottom: 8px; }
+.plans-header { display: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <svg class="nav-pipo-logo" viewBox="0 0 1080 291" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Pipo Saúde">
+      <path d="M222.388 189.751H256.702V188.446L249.099 179.226V149.167H272.148C297.823 149.167 313.668 133.748 313.668 111.33C313.668 88.9126 297.823 73.2307 272.148 73.2307H222.388V74.5358L229.991 83.7555V179.215L222.388 188.435V189.74V189.751ZM249.119 136.085V86.2499H271.511C286.058 86.2499 294.153 97.1851 294.153 111.299C294.153 125.413 286.027 136.085 271.511 136.085H249.119ZM320.884 189.751H352.834V188.446L346.548 179.868V102.195L344.446 102.595L344.593 102.448L321.543 106.679V107.984L327.159 116.677V179.826L320.873 188.404V189.73L320.884 189.751ZM357.822 222.188H392.659V220.883L385.056 211.663V183.194C391.08 188.73 399.195 192.15 408.88 192.15C432.065 192.15 448.297 172.374 448.297 146.136C448.297 119.898 431.929 99.9847 409.005 99.9847C398.4 99.9847 389.5 104.068 382.556 111.983V102.5L359.621 106.731V108.036L365.384 116.877V211.674L357.781 220.894V222.199L357.822 222.178V222.188ZM404.958 178.816C391.989 178.816 382.567 164.965 382.567 146.115C382.567 127.265 391.989 112.109 404.958 112.109C417.926 112.109 427.861 126.486 427.861 146.115C427.861 165.744 418.177 178.816 404.958 178.816ZM500.692 192.129C525.583 192.129 543.791 172.732 543.791 146.115C543.791 119.498 525.583 99.9637 500.692 99.9637C475.802 99.9637 457.333 119.361 457.333 146.115C457.333 172.869 475.54 192.129 500.692 192.129ZM500.692 179.342C487.327 179.342 477.642 165.365 477.642 146.115C477.642 126.865 487.327 112.888 500.692 112.888C514.058 112.888 523.335 126.865 523.335 146.115C523.335 165.365 513.765 179.342 500.692 179.342ZM705.789 192.129C718.611 192.129 729.1 186.993 736.045 177.226V189.751H760.789V188.446L753.186 179.226V136.116C753.186 128.602 752.924 122.266 749.787 116.077C744.286 104.479 731.725 99.9847 716.519 99.9847C695.833 99.9847 683.91 109.604 679.727 124.508L697.412 130.191C700.549 120.045 707.379 111.867 716.917 111.867C728.964 111.867 733.796 123.466 734.34 134.011C719.019 136.39 705.789 138.242 696.105 141.526C682.624 146.02 676.6 153.009 676.6 164.86C676.6 180.426 686.828 192.14 705.81 192.14L705.789 192.119V192.129ZM710.516 179.342C701.47 179.342 695.446 173.279 695.446 166.038C695.446 160.502 698.991 154.177 708.153 151.398C712.472 150.093 719.939 149.02 733.963 146.789C733.817 150.872 733.963 157.724 732.008 162.207C730.052 168.154 722.7 179.342 710.516 179.342ZM918.729 75.4409L913.113 76.4829V77.7879L918.729 86.4814L918.844 108.773C912.946 102.974 905.364 99.9321 896.056 99.9321C871.97 99.9321 856.241 119.582 856.241 146.083C856.241 172.585 871.824 192.098 895.397 192.098C906.137 192.098 914.64 188.151 920.549 180.363V189.73H945.701V188.425L938.098 179.205V71.873L918.708 75.4409H918.729ZM898.817 180.121C886.11 180.121 876.687 165.744 876.687 146.115C876.687 126.486 886.371 112.109 899.078 112.109C911.785 112.109 920.57 126.486 920.57 146.115C920.57 165.744 911.408 180.121 898.817 180.121ZM786.861 147.041V102.195L761.855 106.689V107.994L767.472 116.688V151.104C767.472 177.868 778.076 192.245 799.045 192.245C810.716 192.245 820.652 187.488 827.335 178.395V189.73H851.964V188.425L844.361 179.205V102.195L819.355 106.689V107.994L824.971 116.688V149.914C824.971 171.017 814.481 179.31 804.546 179.31C787.52 179.31 786.861 157.566 786.861 147.01V147.031V147.041ZM336.99 91.386C329.648 91.386 324.429 86.2499 324.429 79.2614C324.429 72.2729 329.669 67 336.99 67C344.31 67 349.435 72.1361 349.435 79.2614C349.435 86.3867 344.195 91.386 336.99 91.386ZM596.427 151.914L579.914 166.554C588.155 183.162 603.737 192.129 623.911 192.129C646.438 192.129 668.16 180.268 668.16 155.861C668.16 131.454 648.258 126.981 637.246 122.634L622.437 116.835C611.696 112.604 605.934 106.026 605.934 98.7744C605.934 90.0809 614.321 83.4713 625.062 83.8713C636.733 84.2712 645.11 93.091 648.886 104.31L665.138 90.9966C657.158 78.3247 643.134 71.0836 625.208 70.8205C601.761 70.6732 585.394 82.682 585.394 102.448C585.394 117.203 594.44 127.233 611.184 133.559L634.893 142.4C643.677 145.704 647.861 153.335 647.861 160.46C647.861 171.132 638.291 179.31 626.516 179.31C613.694 179.31 603.612 169.691 596.406 151.883L596.427 151.904V151.914ZM801.639 93.9014H812.379L834.133 67.6631H811.344L801.66 93.9014H801.639ZM950.041 145.452C950.041 173.143 968.772 192.129 994.039 192.129C1012.51 192.129 1027.57 182.247 1034 166.038L1022.74 160.239C1018.55 170.533 1008.85 178.037 997.323 178.037C982.775 178.037 972.694 165.775 970.989 148.904H1033.71C1035.41 120.55 1018.39 99.9953 992.449 99.9953C966.513 99.9953 950.01 118.456 950.01 145.483L950.031 145.462L950.041 145.452ZM971.125 136.748C973.227 121.182 982.388 113.004 993.777 113.004C1005.83 113.004 1012.76 122.224 1014.09 136.748H971.135H971.125Z" fill="black"></path>
+      <path d="M56.521 94.4097V73.2338H46V189.754H56.521V168.578C56.521 163.147 59.9513 158.316 65.0654 156.559C75.4086 152.991 82.8339 143.118 82.8339 131.499C82.8339 119.88 75.3981 110.007 65.0654 106.44C59.9618 104.682 56.521 99.851 56.521 94.4202V94.4097Z" fill="black"></path>
+      <path d="M103.886 78.5144V73.2205H93.365V189.741H103.886V152.672C103.886 147.241 107.316 142.411 112.43 140.653C122.774 137.085 130.199 127.213 130.199 115.593C130.199 103.974 122.763 94.1017 112.43 90.5338C107.327 88.7761 103.886 83.9452 103.886 78.5144Z" fill="black"></path>
+      <path d="M151.252 73.2338H140.731V189.754H151.252V136.793C151.252 131.362 154.682 126.531 159.796 124.774C170.139 121.206 177.565 111.334 177.565 99.7142C177.565 85.0847 165.778 73.2338 151.252 73.2338Z" fill="black"></path>
+    </svg>
+    <div class="nav-divider"></div>
+    <span class="nav-mb" style="color:var(--mb-orange);">Mercado Bitcoin</span>
+  </div>
+  <div class="nav-links">
+    <a href="#beneficios">Benefícios</a>
+    <a href="#primeiros-passos">Primeiros passos</a>
+    <a href="#pipo-cuida">Pipo Cuida</a>
+    <a href="#contatos">Contatos</a>
+    <a href="#duvidas">Dúvidas</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-hex-bg" aria-hidden="true"></div>
+  <div style="position:relative;z-index:1;">
+    <div class="hero-partnership">
+      <div class="hero-partnership-dot"></div>
+      <span>Pipo Saúde · Mercado Bitcoin</span>
+    </div>
+    <h1>
+      Seus benefícios,
+      <strong>explicados sem enrolação.</strong>
+    </h1>
+    <p class="hero-sub">Tudo o que você precisa saber sobre saúde, odonto e seguro de vida — direto ao ponto, desde o primeiro dia.</p>
+    <div class="hero-chips">
+      <a href="#beneficios" class="hero-chip">🏥 Plano de saúde</a>
+      <a href="#beneficios" class="hero-chip">🦷 Plano odonto</a>
+      <a href="#beneficios" class="hero-chip">🛡️ Seguro de vida</a>
+      <a href="#pipo-cuida" class="hero-chip">💙 Pipo Cuida</a>
+      <a href="#primeiros-passos" class="hero-chip">✅ O que fazer agora</a>
+    </div>
+  </div>
+</div>
+
+<!-- BENEFÍCIOS -->
+<section id="beneficios">
+  <div class="container reveal visible">
+    <p class="section-eyebrow">O que você tem direito</p>
+    <h2 class="section-title">Seus <strong>benefícios</strong></h2>
+    <p class="section-intro">Clique em cada benefício para ver como funciona, como usar e o que é importante saber.</p>
+
+    <div class="benefit-grid">
+
+      <!-- SAÚDE com múltiplos planos -->
+      <div class="benefit-card" id="card-saude">
+        <div class="benefit-header" onclick="toggle('card-saude')">
+          <div class="benefit-icon icon-saude">🏥</div>
+          <div>
+            <div class="benefit-name">Plano de saúde</div>
+            <div class="benefit-sub">Consultas, exames, internações e emergências</div>
+          </div>
+          <span class="chevron">⌄</span>
+        </div>
+        <div class="benefit-body">
+          <p class="benefit-desc">Cobertura para consultas médicas, exames laboratoriais e de imagem, procedimentos cirúrgicos e atendimentos de urgência e emergência. Abrangência nacional.</p>
+
+          <div class="plans-wrapper">
+            <div class="plans-tabbar" id="saude-tabs"><button class="plan-tab active" id="tab-saude-p1782142224190" type="button" data-slot="0" data-color="#1527A9"><span class="tab-name">Plano 1</span><span class="remove-tab" onclick="removePlan('saude','saude-p1782142224190',event)">×</span></button><button class="plan-tab" id="tab-saude-p1782142892347" type="button" data-slot="1" data-color="#DE785C"><span class="tab-name">Plano 2</span><span class="remove-tab" onclick="removePlan('saude','saude-p1782142892347',event)">×</span></button><button class="plan-tab" id="tab-saude-p1782142930870" type="button" data-slot="2" data-color="#1A7A5C"><span class="tab-name">Plano 3</span><span class="remove-tab" onclick="removePlan('saude','saude-p1782142930870',event)">×</span></button><button class="plan-tab" id="tab-saude-p1782143313359" type="button" data-slot="3" data-color="#7A3FA0"><span class="tab-name">Plano 4</span><span class="remove-tab" onclick="removePlan('saude','saude-p1782143313359',event)">×</span></button><button class="add-plan-tab" type="button" title="Adicionar plano">+</button></div>
+            <div class="plans-panels" id="saude-panels" style="--panel-accent: #1527A9; border-top-color: rgb(21, 39, 169);"><div class="plan-panel active" id="panel-saude-p1782142224190"><div class="plan-fields"><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🏷️</div><div class="plan-field-label">Nome do plano</div><div class="plan-field-value">S450</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🛏️</div><div class="plan-field-label">Acomodação</div><div class="plan-field-value">Apartamento</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">⏳</div><div class="plan-field-label">Carência</div><div class="plan-field-value">Até 30 dias da admissão</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">💳</div><div class="plan-field-label">Coparticipação</div><div class="plan-field-value">30% em todos os procedimentos, exceto internação</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🗺️</div><div class="plan-field-label">Cobertura</div><div class="plan-field-value">Nacional</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">💰</div><div class="plan-field-label">Custo mensal</div><div class="plan-field-value">R$0,00 para titular e R$150,75 para dependente</div></div></div></div><div class="plan-panel" id="panel-saude-p1782142892347"><div class="plan-fields"><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🏷️</div><div class="plan-field-label">Nome do plano</div><div class="plan-field-value">S750</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🛏️</div><div class="plan-field-label">Acomodação</div><div class="plan-field-value">Apartamento</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">⏳</div><div class="plan-field-label">Carência</div><div class="plan-field-value">Até 30 dias da admissão</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">💳</div><div class="plan-field-label">Coparticipação</div><div class="plan-field-value">30% em todos os procedimentos, exceto internação</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🗺️</div><div class="plan-field-label">Cobertura</div><div class="plan-field-value">Nacional</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">💰</div><div class="plan-field-label">Custo mensal</div><div class="plan-field-value">R$0,00 para titular e R$178,21 para dependente</div></div></div></div><div class="plan-panel" id="panel-saude-p1782142930870"><div class="plan-fields"><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🏷️</div><div class="plan-field-label">Nome do plano</div><div class="plan-field-value">S1500</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🛏️</div><div class="plan-field-label">Acomodação</div><div class="plan-field-value">Apartamento</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">⏳</div><div class="plan-field-label">Carência</div><div class="plan-field-value">Até 30 dias da admissão</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">💳</div><div class="plan-field-label">Coparticipação</div><div class="plan-field-value">30% em todos os procedimentos, exceto internação</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🗺️</div><div class="plan-field-label">Cobertura</div><div class="plan-field-value">Nacional</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">💰</div><div class="plan-field-label">Custo mensal</div><div class="plan-field-value">R$0,00 para titular e R$188,38 para dependente</div></div></div></div><div class="plan-panel" id="panel-saude-p1782143313359"><div class="plan-fields"><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🏷️</div><div class="plan-field-label">Nome do plano</div><div class="plan-field-value">S6500</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🛏️</div><div class="plan-field-label">Acomodação</div><div class="plan-field-value">Apartamento</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">⏳</div><div class="plan-field-label">Carência</div><div class="plan-field-value">Até 30 dias da admissão</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">💳</div><div class="plan-field-label">Coparticipação</div><div class="plan-field-value">30% em todos os procedimentos, exceto internação</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🗺️</div><div class="plan-field-label">Cobertura</div><div class="plan-field-value">Nacional</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">💰</div><div class="plan-field-label">Custo mensal</div><div class="plan-field-value">R$0,00 para titular e R$430,78 para dependente</div></div></div></div></div>
+          </div>
+
+          <div class="shared-info-title">Informações gerais do plano</div>
+          <div class="info-grid">
+            <div class="info-item"><div class="info-label">Operadora</div><div class="info-value">Amil Saúde</div></div>
+            <div class="info-item"><div class="info-label">Aplicativo</div><div class="info-value">Amil Clientes</div></div>
+            <div class="info-item"><div class="info-label">Central 24h</div><div class="info-value">0800-021-2583</div></div>
+            <div class="info-item"><div class="info-label">Abrangência</div><div class="info-value">Nacional</div></div>
+          </div>
+          <div class="tip-box"><strong>💡 Atenção:</strong> Sempre confirme se o médico ou clínica está na <strong>rede credenciada</strong> antes de agendar. Atendimentos fora da rede podem não ser cobertos. Consulte pelo app ou ligue para a operadora.</div>
+        </div>
+      </div>
+
+      <!-- ODONTO com múltiplos planos -->
+      <div class="benefit-card" id="card-odonto">
+        <div class="benefit-header" onclick="toggle('card-odonto')">
+          <div class="benefit-icon icon-odonto">🦷</div>
+          <div>
+            <div class="benefit-name">Plano odontológico</div>
+            <div class="benefit-sub">Consultas, limpezas, restaurações e ortodontia</div>
+          </div>
+          <span class="chevron">⌄</span>
+        </div>
+        <div class="benefit-body">
+          <p class="benefit-desc">Cobre consultas de rotina, limpeza, restaurações, extrações e tratamento de canal. Procedimentos puramente estéticos, como clareamento, geralmente não estão incluídos.</p>
+
+          <div class="plans-wrapper">
+            <div class="plans-tabbar" id="odonto-tabs"><button class="plan-tab active" id="tab-odonto-p1782142224191" type="button" data-slot="0" data-color="#1527A9"><span class="tab-name">Plano 1</span><span class="remove-tab" onclick="removePlan('odonto','odonto-p1782142224191',event)">×</span></button><button class="plan-tab" id="tab-odonto-p1782149736586" type="button" data-slot="1" data-color="#DE785C"><span class="tab-name">Plano 2</span><span class="remove-tab" onclick="removePlan('odonto','odonto-p1782149736586',event)">×</span></button><button class="plan-tab" id="tab-odonto-p1782149889626" type="button" data-slot="2" data-color="#1A7A5C"><span class="tab-name">Plano 3</span><span class="remove-tab" onclick="removePlan('odonto','odonto-p1782149889626',event)">×</span></button><button class="add-plan-tab" type="button" title="Adicionar plano">+</button></div>
+            <div class="plans-panels" id="odonto-panels" style="--panel-accent: #1527A9; border-top-color: rgb(21, 39, 169);"><div class="plan-panel active" id="panel-odonto-p1782142224191"><div class="plan-fields"><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🏷️</div><div class="plan-field-label">Nome do plano</div><div class="plan-field-value">Dental E300</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">⏳</div><div class="plan-field-label">Carência</div><div class="plan-field-value">Até 30 dias da admissão</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🦴</div><div class="plan-field-label">Ortodontia</div><div class="plan-field-value">Cobertura completa</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🪛</div><div class="plan-field-label">Prótese / Implante</div><div class="plan-field-value">Não possui cobertura</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">💰</div><div class="plan-field-label">Custo mensal</div><div class="plan-field-value">R$&nbsp;43,36</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">📝</div><div class="plan-field-label">Observação</div><div class="plan-field-value">Clareamento não coberto</div></div></div></div><div class="plan-panel" id="panel-odonto-p1782149736586"><div class="plan-fields"><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🏷️</div><div class="plan-field-label">Nome do plano</div><div class="plan-field-value">Dental E700</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">⏳</div><div class="plan-field-label">Carência</div><div class="plan-field-value">Até 30 dias da admissão</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🦴</div><div class="plan-field-label">Ortodontia</div><div class="plan-field-value">Cobertura completa</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🪛</div><div class="plan-field-label">Prótese / Implante</div><div class="plan-field-value">Sim / Não</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">💰</div><div class="plan-field-label">Custo mensal</div><div class="plan-field-value">R$&nbsp;70,24</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">📝</div><div class="plan-field-label">Observação</div><div class="plan-field-value">Clareamento convencional (gel e moldeira)</div></div></div></div><div class="plan-panel" id="panel-odonto-p1782149889626"><div class="plan-fields"><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🏷️</div><div class="plan-field-label">Nome do plano</div><div class="plan-field-value">Dental E800</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">⏳</div><div class="plan-field-label">Carência</div><div class="plan-field-value">Até 30 dias da admissão</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🦴</div><div class="plan-field-label">Ortodontia</div><div class="plan-field-value">Cobertura completa</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">🪛</div><div class="plan-field-label">Prótese / Implante</div><div class="plan-field-value">Sim / Sim</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">💰</div><div class="plan-field-label">Custo mensal</div><div class="plan-field-value">R$&nbsp;103,06</div></div><div class="plan-field" style="border-left-color: rgb(21, 39, 169);"><div class="plan-field-icon">📝</div><div class="plan-field-label">Observação</div><div class="plan-field-value">Clareamento estético caseiro</div></div></div></div></div>
+          </div>
+
+          <div class="shared-info-title">Informações gerais do plano</div>
+          <div class="info-grid">
+            <div class="info-item"><div class="info-label">Operadora</div><div class="info-value">Amil Dental</div></div>
+            <div class="info-item"><div class="info-label">App / site</div><div class="info-value">Amil Clientes</div></div>
+            <div class="info-item"><div class="info-label">Central</div><div class="info-value">0800-021-2583</div></div>
+          </div>
+          <div class="tip-box"><strong>💡 Atenção:</strong> Para procedimentos como implantes ou aparelhos, solicite a <strong>autorização prévia</strong> da operadora antes de iniciar. Sem ela, o procedimento pode não ser coberto.</div>
+        </div>
+      </div>
+
+      <div class="benefit-card" id="card-vida">
+        <div class="benefit-header" onclick="toggle('card-vida')">
+          <div class="benefit-icon icon-vida">🛡️</div>
+          <div>
+            <div class="benefit-name">Seguro de vida</div>
+            <div class="benefit-sub">Proteção financeira para você e sua família</div>
+          </div>
+          <span class="chevron">⌄</span>
+        </div>
+        <div class="benefit-body">
+          <p class="benefit-desc">Garante indenização aos seus beneficiários em caso de morte natural ou acidental. Pode incluir coberturas adicionais como invalidez permanente e doenças graves.</p>
+          <div class="info-grid">
+            <div class="info-item"><div class="info-label">Seguradora</div><div class="info-value">Zurich</div></div>
+            <div class="info-item"><div class="info-label">Capital segurado</div><div class="info-value">R$&nbsp;64.447,26</div></div>
+            <div class="info-item"><div class="info-label">Invalidez permanente</div><div class="info-value">R$ 64.447,26</div></div>
+            <div class="info-item"><div class="info-label">Custo</div><div class="info-value">Sem custo para o funcionário</div></div>
+          </div>
+          <div class="tip-box"><strong>⚠️ Ação necessária:</strong> Você precisa <strong>indicar seus beneficiários</strong>. Faça isso com o RH nos primeiros 30 dias. Sem indicação, o processo de sinistro pode ser muito mais longo para sua família.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRIMEIROS PASSOS -->
+<section id="primeiros-passos">
+  <div class="container reveal visible">
+    <p class="section-eyebrow">Logo que você chegar</p>
+    <h2 class="section-title">O que fazer nos <strong>primeiros 30 dias</strong></h2>
+    <p class="section-intro">Cinco passos rápidos que evitam dores de cabeça lá na frente.</p>
+
+    <ul class="checklist">
+      <li><span class="check-num">1</span><span class="check-text"><strong>Baixe o aplicativo da operadora.</strong> Rede credenciada, carteirinha digital e autorizações ficam todos lá. Os nomes estão na seção de benefícios acima. Conte também com o Pipo Cuida para confirmar estas informações.</span></li>
+      <li><span class="check-num">2</span><span class="check-text"><strong>Confirme seus dados cadastrais.</strong> Nome, CPF, data de nascimento e endereço — erros aqui travam autorizações e reembolsos.</span></li>
+      <li><span class="check-num">3</span><span class="check-text"><strong>Inclua seus dependentes, se quiser.</strong> Você tem um prazo após a admissão para incluir cônjuge e filhos sem justificativa. Passado esse prazo, só em eventos cobertos (casamento, nascimento).</span></li>
+      <li><span class="check-num">4</span><span class="check-text"><strong>Cadastre os beneficiários do seguro de vida.</strong> Nome, parentesco e CPF. Entregue o formulário ao RH ou à analista de atendimento — não deixe para depois.</span></li>
+      <li><span class="check-num">5</span><span class="check-text"><strong>Guarde os contatos da operadora.</strong> Você vai precisar deles em algum momento — melhor ter na agenda antes de precisar.</span></li>
+    </ul>
+
+    <div class="callout">
+      <div class="callout-icon">💬</div>
+      <div>
+        <div class="callout-title">Tem dúvida? Fale com o Pipo Cuida!</div>
+        <div class="callout-text">A Pipo Saúde cuida do atendimento de benefícios do Mercado Bitcoin. Qualquer coisa — desde entender uma cobrança até resolver um problema com a operadora — é só entrar em contato. Estamos aqui para facilitar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIPO CUIDA -->
+<section id="pipo-cuida">
+  <div class="container reveal visible">
+    <p class="section-eyebrow">Benefício adicional gratuito</p>
+    <h2 class="section-title">Pipo <strong>Cuida</strong></h2>
+    <p class="section-intro">Além dos seus planos, você conta com um time de saúde humano, disponível todos os dias da semana — sem custo adicional.</p>
+
+    <div class="pipo-cuida-hero">
+      <div>
+        <div class="pipo-cuida-badge">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="7" stroke="white" stroke-width="1.5"></circle><path d="M8 5v3.5l2 2" stroke="white" stroke-width="1.5" stroke-linecap="round"></path></svg>
+          Incluído no seu pacote
+        </div>
+        <h3>Um Time de Saúde<br><strong>para chamar de seu</strong></h3>
+        <p>Aqui você é atendido por pessoas. A Pipo conta com um time de profissionais de medicina e enfermagem prontos para cuidar da sua saúde e bem-estar — e dos seus dependentes.</p>
+      </div>
+      <div class="pipo-cuida-stat">
+        <div class="pipo-cuida-stat-num">24h</div>
+        <div class="pipo-cuida-stat-label">Para urgências,<br>7 dias por semana</div>
+      </div>
+    </div>
+
+    <div class="cuida-grid">
+      <div class="cuida-card">
+        <div class="cuida-card-icon">🩺</div>
+        <div>
+          <div class="cuida-card-title">Teleatendimento médico</div>
+          <div class="cuida-card-desc">Tire dúvidas sobre sintomas, receba orientação clínica e, quando possível, já saia com prescrição — sem sair de casa.</div>
+        </div>
+      </div>
+      <div class="cuida-card">
+        <div class="cuida-card-icon">🔍</div>
+        <div>
+          <div class="cuida-card-title">Indicação de especialistas</div>
+          <div class="cuida-card-desc">Precisa de nutricionista, psicólogo ou outro especialista? A Pipo te ajuda a encontrar os melhores por perto, cobertos pelo plano.</div>
+        </div>
+      </div>
+      <div class="cuida-card">
+        <div class="cuida-card-icon">🧪</div>
+        <div>
+          <div class="cuida-card-title">Check-up orientado</div>
+          <div class="cuida-card-desc">Não sabe por onde começar? A Pipo solicita os exames necessários e te orienta no processo, sem burocracia.</div>
+        </div>
+      </div>
+      <div class="cuida-card">
+        <div class="cuida-card-icon">💬</div>
+        <div>
+          <div class="cuida-card-title">Dúvidas do dia a dia</div>
+          <div class="cuida-card-desc">"Devo ir ao hospital agora?" A Pipo avalia o seu caso e te orienta sobre a melhor decisão — evitando filas e consultas desnecessárias.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cuida-limits">
+      <div class="cuida-limits-title">O que a Pipo não faz por você</div>
+      <ul class="cuida-limits-list">
+        <li>Fazer alterações de cadastro no plano em seu nome</li>
+        <li>Agendar exames e consultas diretamente (mas te ajuda a encontrar e orientar o processo)</li>
+        <li>Solicitar reembolsos por você (mas explica o passo a passo)</li>
+        <li>Fazer atendimento de emergência — nesses casos, procure um hospital ou pronto-socorro</li>
+      </ul>
+    </div>
+
+    <div class="cuida-cta">
+      <div class="cuida-cta-text">
+        <h4>Acesse a Área do Membro</h4>
+        <p>Segunda a sexta, das 9h às 18h — e para urgências de saúde, 24h por dia, 7 dias por semana.</p>
+      </div>
+      <a href="https://membro.piposaude.com.br/#/login" target="_blank" class="cuida-cta-btn">Acessar Área do Membro →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATOS -->
+<section id="contatos">
+  <div class="container reveal visible">
+    <p class="section-eyebrow">Quando precisar de ajuda</p>
+    <h2 class="section-title"><strong>Contatos</strong> úteis</h2>
+    <p class="section-intro">Guarde esses números. Nas situações certas, eles resolvem mais rápido do que qualquer canal.</p>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-role">Pipo Saúde — Atendimento MB</div>
+        <div class="contact-name">Fernanda Araújo</div>
+        <div class="contact-row"><span class="contact-dot"></span>Analista de Atendimento ao RH</div>
+        <div class="contact-row">fernanda.araujo@piposaude.com.br</div>
+        <div class="contact-row"><span class="contact-dot"></span>Chat MB: Fernanda Araújo</div>
+      </div>
+      <div class="contact-card contact-card--pipo">
+        <div class="contact-role">Pipo Cuida — Time de Saúde</div>
+        <div class="contact-name">Área do Membro</div>
+        <div class="contact-row"><span class="contact-dot contact-dot--pipo"></span>Seg–Sex: 9h às 18h</div>
+        <div class="contact-row"><span class="contact-dot contact-dot--pipo"></span>Urgências 24h, 7 dias/semana</div>
+        <div class="contact-row"><span class="contact-dot contact-dot--pipo"></span>piposaude.com.br</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-role">Plano de saúde</div>
+        <div class="contact-name">Amil Saúde</div>
+        <div class="contact-row"><span class="contact-dot"></span>Central:&nbsp;0800-021-2583</div>
+        <div class="contact-row"><span class="contact-dot"></span>Urgências 24h: 0800-021-2583</div>
+        <div class="contact-row"><span class="contact-dot"></span>App: Amil Clientes</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-role">Plano odontológico</div>
+        <div class="contact-name">Amil Dental</div>
+        <div class="contact-row"><span class="contact-dot"></span>Central: 0800-021-2583</div>
+        <div class="contact-row"><span class="contact-dot"></span>Site:&nbsp;https://www.amil.com.br/beneficiario/#/</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-role">Seguro de vida</div>
+        <div class="contact-name">Zurich</div>
+        <div class="contact-row"><span class="contact-dot"></span>Sinistros: Acionar a Pipo Saúde</div>
+        <div class="contact-row"><span class="contact-dot"></span>Site:&nbsp;https://espacoclientes.zurich.com.br/</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DÚVIDAS -->
+<section id="duvidas">
+  <div class="container reveal visible">
+    <p class="section-eyebrow">Perguntas frequentes</p>
+    <h2 class="section-title">Dúvidas <strong>comuns</strong></h2>
+    <p class="section-intro">As perguntas que chegam com mais frequência — respondidas sem enrolação.</p>
+    <div id="faq" style="margin-top:1rem;"><div class="faq-item">
+    <button class="faq-btn" onclick="toggleFaq(0)" id="fq-btn-0">
+      <span>Quando meu plano começa a valer?</span>
+      <span class="faq-chev" id="fq-chev-0">⌄</span>
+    </button>
+    <div class="faq-body" id="fq-body-0">Assim que você for cadastrado na operadora, geralmente no primeiro dia útil após a admissão. Mas atenção: alguns procedimentos têm carência — confira os prazos de cada benefício acima.</div>
+  </div><div class="faq-item">
+    <button class="faq-btn" onclick="toggleFaq(1)" id="fq-btn-1">
+      <span>Posso incluir meus filhos no plano?</span>
+      <span class="faq-chev" id="fq-chev-1">⌄</span>
+    </button>
+    <div class="faq-body" id="fq-body-1">Sim. Filhos até 21 anos (ou 24 anos se forem universitários) podem ser incluídos como dependentes. Você tem um prazo a partir da admissão para fazer isso sem justificativa — fale com a analista de benefícios.</div>
+  </div><div class="faq-item">
+    <button class="faq-btn" onclick="toggleFaq(2)" id="fq-btn-2">
+      <span>O que é coparticipação e como funciona?</span>
+      <span class="faq-chev" id="fq-chev-2">⌄</span>
+    </button>
+    <div class="faq-body" id="fq-body-2">É um valor que você paga por cada utilização do plano (consulta, exame etc.), dividindo parte do custo com a empresa. O plano pode ter um teto mensal — veja os detalhes do seu contrato na seção de saúde.</div>
+  </div><div class="faq-item">
+    <button class="faq-btn" onclick="toggleFaq(3)" id="fq-btn-3">
+      <span>Como funciona o reembolso por atendimento fora da rede?</span>
+      <span class="faq-chev" id="fq-chev-3">⌄</span>
+    </button>
+    <div class="faq-body" id="fq-body-3">Se você se consultar fora da rede credenciada, pode solicitar reembolso pelo app ou central da operadora, apresentando nota fiscal e relatório médico. O valor reembolsado costuma ser parcial, baseado em tabela da operadora.</div>
+  </div><div class="faq-item">
+    <button class="faq-btn" onclick="toggleFaq(4)" id="fq-btn-4">
+      <span>O que fazer em uma emergência?</span>
+      <span class="faq-chev" id="fq-chev-4">⌄</span>
+    </button>
+    <div class="faq-body" id="fq-body-4">Procure qualquer pronto-socorro credenciado. Em casos de urgência e emergência, a carência não se aplica. Leve sua carteirinha (digital ou física) e informe ao atendente que você tem o plano.</div>
+  </div><div class="faq-item">
+    <button class="faq-btn" onclick="toggleFaq(5)" id="fq-btn-5">
+      <span>Perdi minha carteirinha, o que faço?</span>
+      <span class="faq-chev" id="fq-chev-5">⌄</span>
+    </button>
+    <div class="faq-body" id="fq-body-5">A carteirinha digital fica no aplicativo da operadora. Se precisar de uma segunda via física, contate a central da operadora ou fale com a analista de benefícios.</div>
+  </div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logos">
+    <svg height="20" viewBox="0 0 1080 291" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Pipo Saúde">
+      <path d="M222.388 189.751H256.702V188.446L249.099 179.226V149.167H272.148C297.823 149.167 313.668 133.748 313.668 111.33C313.668 88.9126 297.823 73.2307 272.148 73.2307H222.388V74.5358L229.991 83.7555V179.215L222.388 188.435V189.74V189.751ZM249.119 136.085V86.2499H271.511C286.058 86.2499 294.153 97.1851 294.153 111.299C294.153 125.413 286.027 136.085 271.511 136.085H249.119ZM320.884 189.751H352.834V188.446L346.548 179.868V102.195L344.446 102.595L344.593 102.448L321.543 106.679V107.984L327.159 116.677V179.826L320.873 188.404V189.73L320.884 189.751ZM357.822 222.188H392.659V220.883L385.056 211.663V183.194C391.08 188.73 399.195 192.15 408.88 192.15C432.065 192.15 448.297 172.374 448.297 146.136C448.297 119.898 431.929 99.9847 409.005 99.9847C398.4 99.9847 389.5 104.068 382.556 111.983V102.5L359.621 106.731V108.036L365.384 116.877V211.674L357.781 220.894V222.199L357.822 222.178V222.188ZM404.958 178.816C391.989 178.816 382.567 164.965 382.567 146.115C382.567 127.265 391.989 112.109 404.958 112.109C417.926 112.109 427.861 126.486 427.861 146.115C427.861 165.744 418.177 178.816 404.958 178.816ZM500.692 192.129C525.583 192.129 543.791 172.732 543.791 146.115C543.791 119.498 525.583 99.9637 500.692 99.9637C475.802 99.9637 457.333 119.361 457.333 146.115C457.333 172.869 475.54 192.129 500.692 192.129ZM500.692 179.342C487.327 179.342 477.642 165.365 477.642 146.115C477.642 126.865 487.327 112.888 500.692 112.888C514.058 112.888 523.335 126.865 523.335 146.115C523.335 165.365 513.765 179.342 500.692 179.342ZM705.789 192.129C718.611 192.129 729.1 186.993 736.045 177.226V189.751H760.789V188.446L753.186 179.226V136.116C753.186 128.602 752.924 122.266 749.787 116.077C744.286 104.479 731.725 99.9847 716.519 99.9847C695.833 99.9847 683.91 109.604 679.727 124.508L697.412 130.191C700.549 120.045 707.379 111.867 716.917 111.867C728.964 111.867 733.796 123.466 734.34 134.011C719.019 136.39 705.789 138.242 696.105 141.526C682.624 146.02 676.6 153.009 676.6 164.86C676.6 180.426 686.828 192.14 705.81 192.14L705.789 192.119V192.129ZM710.516 179.342C701.47 179.342 695.446 173.279 695.446 166.038C695.446 160.502 698.991 154.177 708.153 151.398C712.472 150.093 719.939 149.02 733.963 146.789C733.817 150.872 733.963 157.724 732.008 162.207C730.052 168.154 722.7 179.342 710.516 179.342ZM918.729 75.4409L913.113 76.4829V77.7879L918.729 86.4814L918.844 108.773C912.946 102.974 905.364 99.9321 896.056 99.9321C871.97 99.9321 856.241 119.582 856.241 146.083C856.241 172.585 871.824 192.098 895.397 192.098C906.137 192.098 914.64 188.151 920.549 180.363V189.73H945.701V188.425L938.098 179.205V71.873L918.708 75.4409H918.729ZM898.817 180.121C886.11 180.121 876.687 165.744 876.687 146.115C876.687 126.486 886.371 112.109 899.078 112.109C911.785 112.109 920.57 126.486 920.57 146.115C920.57 165.744 911.408 180.121 898.817 180.121ZM786.861 147.041V102.195L761.855 106.689V107.994L767.472 116.688V151.104C767.472 177.868 778.076 192.245 799.045 192.245C810.716 192.245 820.652 187.488 827.335 178.395V189.73H851.964V188.425L844.361 179.205V102.195L819.355 106.689V107.994L824.971 116.688V149.914C824.971 171.017 814.481 179.31 804.546 179.31C787.52 179.31 786.861 157.566 786.861 147.01V147.031V147.041ZM336.99 91.386C329.648 91.386 324.429 86.2499 324.429 79.2614C324.429 72.2729 329.669 67 336.99 67C344.31 67 349.435 72.1361 349.435 79.2614C349.435 86.3867 344.195 91.386 336.99 91.386ZM596.427 151.914L579.914 166.554C588.155 183.162 603.737 192.129 623.911 192.129C646.438 192.129 668.16 180.268 668.16 155.861C668.16 131.454 648.258 126.981 637.246 122.634L622.437 116.835C611.696 112.604 605.934 106.026 605.934 98.7744C605.934 90.0809 614.321 83.4713 625.062 83.8713C636.733 84.2712 645.11 93.091 648.886 104.31L665.138 90.9966C657.158 78.3247 643.134 71.0836 625.208 70.8205C601.761 70.6732 585.394 82.682 585.394 102.448C585.394 117.203 594.44 127.233 611.184 133.559L634.893 142.4C643.677 145.704 647.861 153.335 647.861 160.46C647.861 171.132 638.291 179.31 626.516 179.31C613.694 179.31 603.612 169.691 596.406 151.883L596.427 151.904V151.914ZM801.639 93.9014H812.379L834.133 67.6631H811.344L801.66 93.9014H801.639ZM950.041 145.452C950.041 173.143 968.772 192.129 994.039 192.129C1012.51 192.129 1027.57 182.247 1034 166.038L1022.74 160.239C1018.55 170.533 1008.85 178.037 997.323 178.037C982.775 178.037 972.694 165.775 970.989 148.904H1033.71C1035.41 120.55 1018.39 99.9953 992.449 99.9953C966.513 99.9953 950.01 118.456 950.01 145.483L950.031 145.462L950.041 145.452ZM971.125 136.748C973.227 121.182 982.388 113.004 993.777 113.004C1005.83 113.004 1012.76 122.224 1014.09 136.748H971.135H971.125Z" fill="white"></path>
+      <path d="M56.521 94.4097V73.2338H46V189.754H56.521V168.578C56.521 163.147 59.9513 158.316 65.0654 156.559C75.4086 152.991 82.8339 143.118 82.8339 131.499C82.8339 119.88 75.3981 110.007 65.0654 106.44C59.9618 104.682 56.521 99.851 56.521 94.4202V94.4097Z" fill="white"></path>
+      <path d="M103.886 78.5144V73.2205H93.365V189.741H103.886V152.672C103.886 147.241 107.316 142.411 112.43 140.653C122.774 137.085 130.199 127.213 130.199 115.593C130.199 103.974 122.763 94.1017 112.43 90.5338C107.327 88.7761 103.886 83.9452 103.886 78.5144Z" fill="white"></path>
+      <path d="M151.252 73.2338H140.731V189.754H151.252V136.793C151.252 131.362 154.682 126.531 159.796 124.774C170.139 121.206 177.565 111.334 177.565 99.7142C177.565 85.0847 165.778 73.2338 151.252 73.2338Z" fill="white"></path>
+    </svg>
+    <div class="footer-sep"></div>
+    <div class="footer-mb-name" style="color:var(--mb-orange);">Mercado Bitcoin</div>
+  </div>
+  <div class="footer-text">
+    Gestão de benefícios por <strong>Pipo Saúde</strong> · Atualizado em <span class="footer-update">junho/2026</span><br>
+    Em caso de divergência com informações da operadora, prevalece o contrato vigente.
+  </div>
+</footer>
+
+<!-- EDITOR TOOLBAR -->
+<style>
+#edit-bar {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  z-index: 9999;
+  background: #0A1628;
+  border: 1px solid rgba(247,147,26,0.3);
+  border-radius: 999px;
+  padding: 10px 20px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  font-family: 'Manrope', sans-serif;
+  white-space: nowrap;
+}
+#edit-bar .bar-label {
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.5);
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+#btn-edit, #btn-save {
+  border-radius: 999px;
+  padding: 7px 18px; font-size: 13px; font-weight: 700;
+  cursor: pointer; font-family: 'Manrope', sans-serif;
+  transition: opacity 0.15s, background 0.2s, color 0.2s, border-color 0.2s;
+  border: none;
+}
+/* Idle state: editar = laranja destaque, concluir = fantasma */
+#btn-edit {
+  background: #F7931A; color: #0A1628;
+}
+#btn-edit:hover { opacity: 0.88; }
+#btn-save {
+  background: transparent; color: rgba(255,255,255,0.45);
+  border: 1px solid rgba(255,255,255,0.15);
+  opacity: 0.5; pointer-events: none;
+}
+/* Editing state: concluir = verde destaque, editar = fantasma */
+body.editing-mode #btn-edit {
+  background: transparent; color: rgba(255,255,255,0.45);
+  border: 1px solid rgba(255,255,255,0.15);
+  opacity: 0.5; pointer-events: none;
+}
+body.editing-mode #btn-save {
+  background: #1E8A4A; color: #fff;
+  border: none; opacity: 1; pointer-events: auto;
+}
+body.editing-mode #btn-save:hover { opacity: 0.88; }
+#btn-download {
+  background: transparent; color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 999px;
+  padding: 7px 18px; font-size: 13px; font-weight: 600;
+  cursor: pointer; font-family: 'Manrope', sans-serif;
+  transition: background 0.15s, color 0.15s;
+}
+#btn-download:hover { background: rgba(255,255,255,0.08); color: #fff; }
+#edit-status {
+  font-size: 12px; color: rgba(255,255,255,0.45);
+  display: none;
+}
+body.editing-mode #edit-status { display: inline; }
+/* editable highlight */
+body.editing-mode [contenteditable="true"] {
+  outline: 2px dashed rgba(247,147,26,0.5) !important;
+  border-radius: 3px;
+  cursor: text;
+  min-width: 20px; min-height: 1em;
+  display: inline-block;
+}
+body.editing-mode [contenteditable="true"]:focus {
+  outline: 2px solid #F7931A !important;
+  background: rgba(247,147,26,0.06);
+}
+body.editing-mode [contenteditable="true"]:empty::before {
+  content: attr(data-placeholder);
+  color: rgba(247,147,26,0.5);
+  font-style: italic;
+}
+body.editing-mode [contenteditable="true"]:hover:not(:focus) {
+  outline-color: rgba(247,147,26,0.8) !important;
+  background: rgba(247,147,26,0.03);
+}
+.edit-hint {
+  position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+  background: rgba(247,147,26,0.95); color: #0A1628;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px; font-weight: 700;
+  padding: 8px 20px; border-radius: 999px;
+  z-index: 9998; pointer-events: none;
+  opacity: 0; transition: opacity 0.3s;
+}
+.edit-hint.show { opacity: 1; }
+</style>
+
+
+
+
+<script>
+const faqs = [
+  { q: "Quando meu plano começa a valer?", a: "Assim que você for cadastrado na operadora, geralmente no primeiro dia útil após a admissão. Mas atenção: alguns procedimentos têm carência — confira os prazos de cada benefício acima." },
+  { q: "Posso incluir meus filhos no plano?", a: "Sim. Filhos até 21 anos (ou 24 anos se forem universitários) podem ser incluídos como dependentes. Você tem um prazo a partir da admissão para fazer isso sem justificativa — fale com a analista de benefícios." },
+  { q: "O que é coparticipação e como funciona?", a: "É um valor que você paga por cada utilização do plano (consulta, exame etc.), dividindo parte do custo com a empresa. O plano pode ter um teto mensal — veja os detalhes do seu contrato na seção de saúde." },
+  { q: "Como funciona o reembolso por atendimento fora da rede?", a: "Se você se consultar fora da rede credenciada, pode solicitar reembolso pelo app ou central da operadora, apresentando nota fiscal e relatório médico. O valor reembolsado costuma ser parcial, baseado em tabela da operadora." },
+  { q: "O que fazer em uma emergência?", a: "Procure qualquer pronto-socorro credenciado. Em casos de urgência e emergência, a carência não se aplica. Leve sua carteirinha (digital ou física) e informe ao atendente que você tem o plano." },
+  { q: "Perdi minha carteirinha, o que faço?", a: "A carteirinha digital fica no aplicativo da operadora. Se precisar de uma segunda via física, contate a central da operadora ou fale com a analista de benefícios." },
+];
+
+const faqEl = document.getElementById('faq');
+faqs.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'faq-item';
+  div.innerHTML = `
+    <button class="faq-btn" onclick="toggleFaq(${i})" id="fq-btn-${i}">
+      <span>${item.q}</span>
+      <span class="faq-chev" id="fq-chev-${i}">⌄</span>
+    </button>
+    <div class="faq-body" id="fq-body-${i}">${item.a}</div>
+  `;
+  faqEl.appendChild(div);
+});
+
+function toggleFaq(i) {
+  const body = document.getElementById('fq-body-' + i);
+  const chev = document.getElementById('fq-chev-' + i);
+  const open = body.style.display === 'block';
+  body.style.display = open ? 'none' : 'block';
+  chev.style.transform = open ? '' : 'rotate(180deg)';
+}
+
+function toggle(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── PLAN MANAGER ────────────────────────────────────────
+const SLOT_COLORS = ['#1527A9','#DE785C','#1A7A5C','#7A3FA0','#B07A10'];
+
+const planDefs = {
+  saude: {
+    fields: [
+      { icon: '🏷️', label: 'Nome do plano',     placeholder: 'Ex: Enfermaria Nacional' },
+      { icon: '🛏️', label: 'Acomodação',         placeholder: 'Enfermaria / Apartamento' },
+      { icon: '⏳',  label: 'Carência',           placeholder: 'Ex: 30 dias para consultas' },
+      { icon: '💳', label: 'Coparticipação',      placeholder: 'Ex: 20% por consulta' },
+      { icon: '🗺️', label: 'Cobertura',           placeholder: 'Ex: Nacional com livre escolha' },
+      { icon: '💰', label: 'Custo mensal',        placeholder: 'Ex: R$ 450 (empresa cobre 80%)' },
+    ]
+  },
+  odonto: {
+    fields: [
+      { icon: '🏷️', label: 'Nome do plano',      placeholder: 'Ex: Odonto Básico' },
+      { icon: '⏳',  label: 'Carência',           placeholder: 'Ex: Sem carência para consultas' },
+      { icon: '🦴', label: 'Ortodontia',          placeholder: 'Ex: Coberta após 6 meses' },
+      { icon: '🪛',  label: 'Prótese / Implante', placeholder: 'Ex: Coberto com autorização prévia' },
+      { icon: '💰', label: 'Custo mensal',        placeholder: 'Ex: Sem custo para o funcionário' },
+      { icon: '📝', label: 'Observação',          placeholder: 'Ex: Clareamento não coberto' },
+    ]
+  }
+};
+
+const planData = { saude: [], odonto: [] };
+
+function initPlans() {
+  addPlan('saude');
+  addPlan('odonto');
+}
+
+function addPlan(type) {
+  const idx  = planData[type].length;
+  const id   = type + '-p' + Date.now();
+  const defs = planDefs[type];
+  planData[type].push({ id, name: 'Plano ' + (idx + 1), values: defs.fields.map(f => f.placeholder) });
+  renderPlans(type);
+  activateTab(type, idx);
+}
+
+function savePanelValues(type) {
+  planData[type].forEach(plan => {
+    const panel = document.getElementById('panel-' + plan.id);
+    if (!panel) return;
+    panel.querySelectorAll('.plan-field-value').forEach((el, i) => { plan.values[i] = el.innerText; });
+    const tabEl = document.getElementById('tab-' + plan.id);
+    if (tabEl) plan.name = tabEl.querySelector('.tab-name').innerText.trim();
+  });
+}
+
+function removePlan(type, id, e) {
+  e.stopPropagation();
+  if (planData[type].length <= 1) return;
+  savePanelValues(type);
+  const idx = planData[type].findIndex(p => p.id === id);
+  planData[type].splice(idx, 1);
+  renderPlans(type);
+  activateTab(type, Math.max(0, idx - 1));
+}
+
+function renderPlans(type) {
+  const tabsEl   = document.getElementById(type + '-tabs');
+  const panelsEl = document.getElementById(type + '-panels');
+  const defs     = planDefs[type];
+  tabsEl.innerHTML   = '';
+  panelsEl.innerHTML = '';
+
+  planData[type].forEach((plan, idx) => {
+    const slot  = idx % SLOT_COLORS.length;
+    const color = SLOT_COLORS[slot];
+
+    const tab = document.createElement('button');
+    tab.className = 'plan-tab';
+    tab.id = 'tab-' + plan.id;
+    tab.type = 'button';
+    tab.dataset.slot  = slot;
+    tab.dataset.color = color;
+    tab.onclick = () => { savePanelValues(type); activateTab(type, idx); };
+    tab.innerHTML =
+      '<span class="tab-name" contenteditable="true" data-placeholder="Nome do plano">' + plan.name + '</span>' +
+      (planData[type].length > 1
+        ? '<span class="remove-tab" onclick="removePlan(\'' + type + '\',\'' + plan.id + '\',event)">×</span>'
+        : '');
+    tabsEl.appendChild(tab);
+
+    const panel = document.createElement('div');
+    panel.className = 'plan-panel';
+    panel.id = 'panel-' + plan.id;
+    panel.innerHTML = '<div class="plan-fields">' +
+      defs.fields.map((f, fi) =>
+        '<div class="plan-field">' +
+        '<div class="plan-field-icon">' + f.icon + '</div>' +
+        '<div class="plan-field-label">' + f.label + '</div>' +
+        '<div class="plan-field-value" contenteditable="true" data-placeholder="Digite aqui...">' + (plan.values[fi] || f.placeholder) + '</div>' +
+        '</div>'
+      ).join('') +
+      '</div>';
+    panelsEl.appendChild(panel);
+  });
+
+  const addBtn = document.createElement('button');
+  addBtn.className = 'add-plan-tab';
+  addBtn.type = 'button';
+  addBtn.title = 'Adicionar plano';
+  addBtn.textContent = '+';
+  addBtn.onclick = () => { savePanelValues(type); addPlan(type); };
+  tabsEl.appendChild(addBtn);
+}
+
+function activateTab(type, idx) {
+  const tabs     = [...document.querySelectorAll('#' + type + '-tabs .plan-tab')];
+  const panels   = [...document.querySelectorAll('#' + type + '-panels .plan-panel')];
+  const panelsEl = document.getElementById(type + '-panels');
+  tabs.forEach((t, i)   => t.classList.toggle('active', i === idx));
+  panels.forEach((p, i) => p.classList.toggle('active', i === idx));
+  const activeTab = tabs[idx];
+  if (activeTab && panelsEl) {
+    const color = activeTab.dataset.color || '#0A1628';
+    panelsEl.style.setProperty('--panel-accent', color);
+    panelsEl.style.borderTopColor = color;
+    panelsEl.querySelectorAll('.plan-field').forEach(f => f.style.borderLeftColor = color);
+  }
+}
+
+initPlans();
+
+// ── PERSISTENCE (localStorage) ──────────────────────────
+const STORAGE_KEY = 'guia-mb-pipo-v1';
+
+function gatherAllData() {
+  const data = {};
+
+  // 1. Static editable fields — identified by selector + index
+  const STATIC_SELECTORS = [
+    '.benefit-name', '.benefit-sub', '.benefit-desc',
+    '.info-value', '.tip-box',
+    '.section-intro',
+    '.check-text',
+    '.callout-title', '.callout-text',
+    '.contact-name', '.contact-row',
+    '.cuida-card-title', '.cuida-card-desc',
+    '.cuida-limits-list li',
+    '.cuida-cta-text h4', '.cuida-cta-text p',
+    '.pipo-cuida-hero p', '.pipo-cuida-hero h3',
+    '.pipo-cuida-stat-label', '.pipo-cuida-stat-num',
+    '.footer-update',
+  ];
+  const staticFields = {};
+  STATIC_SELECTORS.forEach(sel => {
+    const els = [...document.querySelectorAll(sel)].filter(
+      el => !el.closest('nav') && !el.closest('#edit-bar')
+    );
+    els.forEach((el, i) => {
+      const key = sel + '::' + i;
+      staticFields[key] = el.innerHTML;
+    });
+  });
+  data.staticFields = staticFields;
+
+  // 2. Plan data
+  data.planData = {
+    saude: JSON.parse(JSON.stringify(planData.saude)),
+    odonto: JSON.parse(JSON.stringify(planData.odonto)),
+  };
+  // Capture current live values before saving
+  ['saude','odonto'].forEach(type => {
+    data.planData[type].forEach(plan => {
+      const panel = document.getElementById('panel-' + plan.id);
+      if (panel) panel.querySelectorAll('.plan-field-value').forEach((el, i) => { plan.values[i] = el.innerText; });
+      const tabEl = document.getElementById('tab-' + plan.id);
+      if (tabEl) plan.name = tabEl.querySelector('.tab-name').innerText.trim();
+    });
+  });
+
+  return data;
+}
+
+function saveToStorage() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(gatherAllData()));
+  } catch(e) { console.warn('Storage save failed:', e); }
+}
+
+function restoreFromStorage() {
+  let raw;
+  try { raw = localStorage.getItem(STORAGE_KEY); } catch(e) { return; }
+  if (!raw) return;
+  let data;
+  try { data = JSON.parse(raw); } catch(e) { return; }
+
+  // 1. Restore static fields
+  if (data.staticFields) {
+    const STATIC_SELECTORS = [
+      '.benefit-name', '.benefit-sub', '.benefit-desc',
+      '.info-value', '.tip-box',
+      '.section-intro',
+      '.check-text',
+      '.callout-title', '.callout-text',
+      '.contact-name', '.contact-row',
+      '.cuida-card-title', '.cuida-card-desc',
+      '.cuida-limits-list li',
+      '.cuida-cta-text h4', '.cuida-cta-text p',
+      '.pipo-cuida-hero p', '.pipo-cuida-hero h3',
+      '.pipo-cuida-stat-label', '.pipo-cuida-stat-num',
+      '.footer-update',
+    ];
+    STATIC_SELECTORS.forEach(sel => {
+      const els = [...document.querySelectorAll(sel)].filter(
+        el => !el.closest('nav') && !el.closest('#edit-bar')
+      );
+      els.forEach((el, i) => {
+        const key = sel + '::' + i;
+        if (data.staticFields[key] !== undefined) el.innerHTML = data.staticFields[key];
+      });
+    });
+  }
+
+  // 2. Restore plan data
+  if (data.planData) {
+    ['saude','odonto'].forEach(type => {
+      if (data.planData[type] && data.planData[type].length > 0) {
+        planData[type] = data.planData[type];
+        renderPlans(type);
+        activateTab(type, 0);
+      }
+    });
+  }
+
+  showToast('✓ Conteúdo restaurado');
+}
+
+function showToast(msg) {
+  let t = document.getElementById('persist-toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'persist-toast';
+    t.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1E8A4A;color:#fff;font-family:Manrope,sans-serif;font-size:12px;font-weight:700;padding:7px 18px;border-radius:999px;z-index:10000;transition:opacity 0.4s;pointer-events:none;';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.style.opacity = '0', 2200);
+}
+
+function clearStorage() {
+  if (!confirm('Apagar todas as edições salvas e restaurar o conteúdo original?')) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  location.reload();
+}
+
+
+document.addEventListener('input', e => {
+  if (e.target.contentEditable === 'true') saveToStorage();
+});
+
+// Restore on load (after plans are rendered)
+restoreFromStorage();
+
+const SKIP_TAGS = new Set(['NAV','FOOTER','SCRIPT','STYLE','BUTTON','svg','path','SVG','PATH']);
+const SKIP_CLASSES = ['hero-hex-bg','contact-dot','chevron','faq-chev','check-num','contact-role','section-eyebrow','benefit-icon','edit-bar'];
+
+// ── EDITOR ──────────────────────────────────────────────
+// Selectors for everything that should be editable
+const EDITABLE_SELECTORS = [
+  '.benefit-name', '.benefit-sub', '.benefit-desc',
+  '.info-value', '.tip-box',
+  '.section-title', '.section-intro', '.section-eyebrow',
+  '.check-text', '.callout-title', '.callout-text',
+  '.contact-name', '.contact-row',
+  '.hero h1', '.hero-sub',
+  '.faq-btn span:first-child', '.faq-body',
+  '.cuida-card-title', '.cuida-card-desc',
+  '.cuida-limits-list li',
+  '.cuida-cta-text h4', '.cuida-cta-text p',
+  '.pipo-cuida-hero p', '.pipo-cuida-hero h3',
+  '.pipo-cuida-stat-label', '.pipo-cuida-stat-num',
+  '.footer-text', '.footer-mb-name',
+  // plan-field-value and tab-name are always editable (managed by renderPlans)
+  '.hero-partnership span',
+  '.section-title strong',
+];
+
+function getAllEditables() {
+  const set = new Set();
+  EDITABLE_SELECTORS.forEach(sel => {
+    document.querySelectorAll(sel).forEach(el => {
+      if (el.closest('nav') || el.closest('footer') || el.closest('#edit-bar')) return;
+      set.add(el);
+    });
+  });
+  return [...set];
+}
+
+function enableEditing() {
+  document.body.classList.add('editing-mode');
+  // btn-edit and btn-save are always visible; CSS handles their active state
+  document.getElementById('btn-download').style.display = '';
+
+  getAllEditables().forEach(el => {
+    el.contentEditable = 'true';
+    el.setAttribute('data-placeholder', 'Digite aqui...');
+    el.removeEventListener('keydown', preventNewline);
+    el.addEventListener('keydown', preventNewline);
+  });
+
+  // Always ensure plan fields are editable (they may have been reset)
+  document.querySelectorAll('.plan-field-value, .plans-tabbar .tab-name').forEach(el => {
+    el.contentEditable = 'true';
+    el.removeEventListener('keydown', preventNewline);
+    el.addEventListener('keydown', preventNewline);
+  });
+
+  const hint = document.getElementById('edit-hint');
+  hint.classList.add('show');
+  setTimeout(() => hint.classList.remove('show'), 2800);
+}
+
+function preventNewline(e) {
+  if (e.key === 'Enter') { e.preventDefault(); this.blur(); }
+}
+
+function disableEditing() {
+  document.body.classList.remove('editing-mode');
+  // CSS handles button states via body.editing-mode class
+
+  getAllEditables().forEach(el => {
+    // Never disable plan fields — they stay editable at all times
+    if (el.classList.contains('plan-field-value')) return;
+    el.contentEditable = 'false';
+    el.removeEventListener('keydown', preventNewline);
+  });
+
+  saveToStorage();
+  showToast('✓ Edições salvas');
+}
+
+function downloadHTML() {
+  // 1. Finalise editing session
+  if (document.body.classList.contains('editing-mode')) disableEditing();
+
+  // 2. Capture a full snapshot of current content
+  const snapshot = gatherAllData();
+  const snapshotJson = JSON.stringify(snapshot);
+
+  // 3. Clone the full live DOM (all rendered sections already present)
+  const clone = document.documentElement.cloneNode(true);
+
+  // 4. Remove editor-only UI elements
+  ['edit-bar', 'edit-hint', 'persist-toast'].forEach(function(id) {
+    const el = clone.querySelector('#' + id);
+    if (el) el.remove();
+  });
+
+  // 5. Clean up editor attributes
+  clone.querySelectorAll('[contenteditable]').forEach(function(el) {
+    el.removeAttribute('contenteditable');
+    el.removeAttribute('data-placeholder');
+  });
+  clone.querySelectorAll('[data-editable-id]').forEach(function(el) {
+    el.removeAttribute('data-editable-id');
+  });
+  clone.querySelector('body').classList.remove('editing-mode');
+
+  // 6. Inject inline restore script — runs on load in any browser, no localStorage needed
+  const restoreScript = document.createElement('script');
+  restoreScript.id = 'inline-restore';
+  restoreScript.textContent = [
+    '(function(){',
+    '  var S=' + snapshotJson + ';',
+    '  var SELS=[".benefit-name",".benefit-sub",".benefit-desc",',
+    '    ".info-value",".tip-box",".section-intro",".check-text",',
+    '    ".callout-title",".callout-text",".contact-name",".contact-row",',
+    '    ".cuida-card-title",".cuida-card-desc",".cuida-limits-list li",',
+    '    ".cuida-cta-text h4",".cuida-cta-text p",',
+    '    ".pipo-cuida-hero p",".pipo-cuida-hero h3",',
+    '    ".pipo-cuida-stat-label",".pipo-cuida-stat-num",".footer-update"];',
+    '  if(S.staticFields){',
+    '    SELS.forEach(function(sel){',
+    '      var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){',
+    '        return !e.closest("nav")&&!e.closest("#edit-bar");',
+    '      });',
+    '      els.forEach(function(el,i){',
+    '        var k=sel+"::"+i;',
+    '        if(S.staticFields[k]!==undefined) el.innerHTML=S.staticFields[k];',
+    '      });',
+    '    });',
+    '  }',
+    '  if(S.planData){',
+    '    ["saude","odonto"].forEach(function(type){',
+    '      if(S.planData[type]&&S.planData[type].length>0){',
+    '        planData[type]=S.planData[type];',
+    '        renderPlans(type);',
+    '        activateTab(type,0);',
+    '      }',
+    '    });',
+    '  }',
+    '})();'
+  ].join('\n');
+  clone.querySelector('body').appendChild(restoreScript);
+
+  // 7. Serialize and trigger download
+  const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+
+  // Create a visible, real link the user can click — avoids Edge blocking programmatic clicks
+  let dlBar = document.getElementById('dl-bar');
+  if (!dlBar) {
+    dlBar = document.createElement('div');
+    dlBar.id = 'dl-bar';
+    dlBar.style.cssText = [
+      'position:fixed', 'top:0', 'left:0', 'right:0', 'z-index:99999',
+      'background:#1E8A4A', 'color:#fff',
+      'font-family:Manrope,sans-serif', 'font-size:14px', 'font-weight:600',
+      'padding:14px 24px',
+      'display:flex', 'align-items:center', 'justify-content:space-between',
+      'gap:16px', 'box-shadow:0 4px 20px rgba(0,0,0,0.25)'
+    ].join(';');
+    document.body.appendChild(dlBar);
+  }
+
+  dlBar.innerHTML = '';
+
+  const msg = document.createElement('span');
+  msg.textContent = '✓ Arquivo pronto!';
+  dlBar.appendChild(msg);
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'guia-beneficios-mercado-bitcoin.html';
+  link.textContent = '⬇ Clique aqui para baixar';
+  link.style.cssText = [
+    'background:#fff', 'color:#1E8A4A',
+    'border-radius:999px', 'padding:8px 20px',
+    'font-size:13px', 'font-weight:700',
+    'text-decoration:none', 'white-space:nowrap',
+    'transition:opacity 0.15s'
+  ].join(';');
+  link.onmouseover = function(){ this.style.opacity='0.85'; };
+  link.onmouseout  = function(){ this.style.opacity='1'; };
+  link.onclick = function() {
+    setTimeout(function() {
+      URL.revokeObjectURL(url);
+      dlBar.style.transition = 'opacity 0.4s';
+      dlBar.style.opacity = '0';
+      setTimeout(function(){ dlBar.remove(); }, 450);
+    }, 1500);
+  };
+  dlBar.appendChild(link);
+
+  const close = document.createElement('button');
+  close.textContent = '✕';
+  close.style.cssText = 'background:transparent;border:none;color:rgba(255,255,255,0.7);font-size:18px;cursor:pointer;padding:0 4px;';
+  close.onclick = function(){ URL.revokeObjectURL(url); dlBar.remove(); };
+  dlBar.appendChild(close);
+}
+</script>
+
+
+<script id="inline-restore">(function(){
+  var S={"staticFields":{".benefit-name::0":"Plano de saúde",".benefit-name::1":"Plano odontológico",".benefit-name::2":"Seguro de vida",".benefit-sub::0":"Consultas, exames, internações e emergências",".benefit-sub::1":"Consultas, limpezas, restaurações e ortodontia",".benefit-sub::2":"Proteção financeira para você e sua família",".benefit-desc::0":"Cobertura para consultas médicas, exames laboratoriais e de imagem, procedimentos cirúrgicos e atendimentos de urgência e emergência. Abrangência nacional.",".benefit-desc::1":"Cobre consultas de rotina, limpeza, restaurações, extrações e tratamento de canal. Procedimentos puramente estéticos, como clareamento, geralmente não estão incluídos.",".benefit-desc::2":"Garante indenização aos seus beneficiários em caso de morte natural ou acidental. Pode incluir coberturas adicionais como invalidez permanente e doenças graves.",".info-value::0":"Amil Saúde",".info-value::1":"Amil Clientes",".info-value::2":"0800-021-2583",".info-value::3":"Nacional",".info-value::4":"Amil Dental",".info-value::5":"Amil Clientes",".info-value::6":"0800-021-2583",".info-value::7":"Zurich",".info-value::8":"R$&nbsp;64.447,26",".info-value::9":"R$ 64.447,26",".info-value::10":"Sem custo para o funcionário",".tip-box::0":"<strong>💡 Atenção:</strong> Sempre confirme se o médico ou clínica está na <strong>rede credenciada</strong> antes de agendar. Atendimentos fora da rede podem não ser cobertos. Consulte pelo app ou ligue para a operadora.",".tip-box::1":"<strong>💡 Atenção:</strong> Para procedimentos como implantes ou aparelhos, solicite a <strong>autorização prévia</strong> da operadora antes de iniciar. Sem ela, o procedimento pode não ser coberto.",".tip-box::2":"<strong>⚠️ Ação necessária:</strong> Você precisa <strong>indicar seus beneficiários</strong>. Faça isso com o RH nos primeiros 30 dias. Sem indicação, o processo de sinistro pode ser muito mais longo para sua família.",".section-intro::0":"Clique em cada benefício para ver como funciona, como usar e o que é importante saber.",".section-intro::1":"Cinco passos rápidos que evitam dores de cabeça lá na frente.",".section-intro::2":"Além dos seus planos, você conta com um time de saúde humano, disponível todos os dias da semana — sem custo adicional.",".section-intro::3":"Guarde esses números. Nas situações certas, eles resolvem mais rápido do que qualquer canal.",".section-intro::4":"As perguntas que chegam com mais frequência — respondidas sem enrolação.",".check-text::0":"<strong>Baixe o aplicativo da operadora.</strong> Rede credenciada, carteirinha digital e autorizações ficam todos lá. Os nomes estão na seção de benefícios acima. Conte também com o Pipo Cuida para confirmar estas informações.",".check-text::1":"<strong>Confirme seus dados cadastrais.</strong> Nome, CPF, data de nascimento e endereço — erros aqui travam autorizações e reembolsos.",".check-text::2":"<strong>Inclua seus dependentes, se quiser.</strong> Você tem um prazo após a admissão para incluir cônjuge e filhos sem justificativa. Passado esse prazo, só em eventos cobertos (casamento, nascimento).",".check-text::3":"<strong>Cadastre os beneficiários do seguro de vida.</strong> Nome, parentesco e CPF. Entregue o formulário ao RH ou à analista de atendimento — não deixe para depois.",".check-text::4":"<strong>Guarde os contatos da operadora.</strong> Você vai precisar deles em algum momento — melhor ter na agenda antes de precisar.",".callout-title::0":"Tem dúvida? Fale com o Pipo Cuida!",".callout-text::0":"A Pipo Saúde cuida do atendimento de benefícios do Mercado Bitcoin. Qualquer coisa — desde entender uma cobrança até resolver um problema com a operadora — é só entrar em contato. Estamos aqui para facilitar.",".contact-name::0":"Fernanda Araújo",".contact-name::1":"Área do Membro",".contact-name::2":"Amil Saúde",".contact-name::3":"Amil Dental",".contact-name::4":"Zurich",".contact-row::0":"<span class=\"contact-dot\"></span>Analista de Atendimento ao RH",".contact-row::1":"fernanda.araujo@piposaude.com.br",".contact-row::2":"<span class=\"contact-dot\"></span>Chat MB: Fernanda Araújo",".contact-row::3":"<span class=\"contact-dot contact-dot--pipo\"></span>Seg–Sex: 9h às 18h",".contact-row::4":"<span class=\"contact-dot contact-dot--pipo\"></span>Urgências 24h, 7 dias/semana",".contact-row::5":"<span class=\"contact-dot contact-dot--pipo\"></span>piposaude.com.br",".contact-row::6":"<span class=\"contact-dot\"></span>Central:&nbsp;0800-021-2583",".contact-row::7":"<span class=\"contact-dot\"></span>Urgências 24h: 0800-021-2583",".contact-row::8":"<span class=\"contact-dot\"></span>App: Amil Clientes",".contact-row::9":"<span class=\"contact-dot\"></span>Central: 0800-021-2583",".contact-row::10":"<span class=\"contact-dot\"></span>Site:&nbsp;https://www.amil.com.br/beneficiario/#/",".contact-row::11":"<span class=\"contact-dot\"></span>Sinistros: Acionar a Pipo Saúde",".contact-row::12":"<span class=\"contact-dot\"></span>Site:&nbsp;https://espacoclientes.zurich.com.br/",".cuida-card-title::0":"Teleatendimento médico",".cuida-card-title::1":"Indicação de especialistas",".cuida-card-title::2":"Check-up orientado",".cuida-card-title::3":"Dúvidas do dia a dia",".cuida-card-desc::0":"Tire dúvidas sobre sintomas, receba orientação clínica e, quando possível, já saia com prescrição — sem sair de casa.",".cuida-card-desc::1":"Precisa de nutricionista, psicólogo ou outro especialista? A Pipo te ajuda a encontrar os melhores por perto, cobertos pelo plano.",".cuida-card-desc::2":"Não sabe por onde começar? A Pipo solicita os exames necessários e te orienta no processo, sem burocracia.",".cuida-card-desc::3":"\"Devo ir ao hospital agora?\" A Pipo avalia o seu caso e te orienta sobre a melhor decisão — evitando filas e consultas desnecessárias.",".cuida-limits-list li::0":"Fazer alterações de cadastro no plano em seu nome",".cuida-limits-list li::1":"Agendar exames e consultas diretamente (mas te ajuda a encontrar e orientar o processo)",".cuida-limits-list li::2":"Solicitar reembolsos por você (mas explica o passo a passo)",".cuida-limits-list li::3":"Fazer atendimento de emergência — nesses casos, procure um hospital ou pronto-socorro",".cuida-cta-text h4::0":"Acesse a Área do Membro",".cuida-cta-text p::0":"Segunda a sexta, das 9h às 18h — e para urgências de saúde, 24h por dia, 7 dias por semana.",".pipo-cuida-hero p::0":"Aqui você é atendido por pessoas. A Pipo conta com um time de profissionais de medicina e enfermagem prontos para cuidar da sua saúde e bem-estar — e dos seus dependentes.",".pipo-cuida-hero h3::0":"Um Time de Saúde<br><strong>para chamar de seu</strong>",".pipo-cuida-stat-label::0":"Para urgências,<br>7 dias por semana",".pipo-cuida-stat-num::0":"24h",".footer-update::0":"junho/2026"},"planData":{"saude":[{"id":"saude-p1782142224190","name":"Plano 1","values":["S450","Apartamento","Até 30 dias da admissão","30% em todos os procedimentos, exceto internação","Nacional","R$0,00 para titular e R$150,75 para dependente"]},{"id":"saude-p1782142892347","name":"Plano 2","values":["S750","Apartamento","Até 30 dias da admissão","30% em todos os procedimentos, exceto internação","Nacional","R$0,00 para titular e R$178,21 para dependente"]},{"id":"saude-p1782142930870","name":"Plano 3","values":["S1500","Apartamento","Até 30 dias da admissão","30% em todos os procedimentos, exceto internação","Nacional","R$0,00 para titular e R$188,38 para dependente"]},{"id":"saude-p1782143313359","name":"Plano 4","values":["S6500","Apartamento","Até 30 dias da admissão","30% em todos os procedimentos, exceto internação","Nacional","R$0,00 para titular e R$430,78 para dependente"]}],"odonto":[{"id":"odonto-p1782142224191","name":"Plano 1","values":["Dental E300","Até 30 dias da admissão","Cobertura completa","Não possui cobertura","R$ 43,36","Clareamento não coberto"]},{"id":"odonto-p1782149736586","name":"Plano 2","values":["Dental E700","Até 30 dias da admissão","Cobertura completa","Sim / Não","R$ 70,24","Clareamento convencional (gel e moldeira)"]},{"id":"odonto-p1782149889626","name":"Plano 3","values":["Dental E800","Até 30 dias da admissão","Cobertura completa","Sim / Sim","R$ 103,06","Clareamento estético caseiro"]}]}};
+  var SELS=[".benefit-name",".benefit-sub",".benefit-desc",
+    ".info-value",".tip-box",".section-intro",".check-text",
+    ".callout-title",".callout-text",".contact-name",".contact-row",
+    ".cuida-card-title",".cuida-card-desc",".cuida-limits-list li",
+    ".cuida-cta-text h4",".cuida-cta-text p",
+    ".pipo-cuida-hero p",".pipo-cuida-hero h3",
+    ".pipo-cuida-stat-label",".pipo-cuida-stat-num",".footer-update"];
+  if(S.staticFields){
+    SELS.forEach(function(sel){
+      var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){
+        return !e.closest("nav")&&!e.closest("#edit-bar");
+      });
+      els.forEach(function(el,i){
+        var k=sel+"::"+i;
+        if(S.staticFields[k]!==undefined) el.innerHTML=S.staticFields[k];
+      });
+    });
+  }
+  if(S.planData){
+    ["saude","odonto"].forEach(function(type){
+      if(S.planData[type]&&S.planData[type].length>0){
+        planData[type]=S.planData[type];
+        renderPlans(type);
+        activateTab(type,0);
+      }
+    });
+  }
+})();</script></body></html>
